@@ -1,56 +1,68 @@
-README
-======
+# Path Composer Plugin
 
-When do I need this?
--------------------
+[![CI](https://github.com/ping-localhost/path-composer-plugin-lib/actions/workflows/main.yaml/badge.svg)](https://github.com/ping-localhost/path-composer-plugin-lib/actions/workflows/main.yaml)
+[![PHP](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
+[![License](https://img.shields.io/github/license/ping-localhost/path-composer-plugin-lib)](LICENSE)
 
-If you are developing a composer package, and you want to know the location of
-the project root and/or the vendor directory.
+A Composer plugin that exposes the absolute project root and Composer vendor
+directory as PHP constants.
 
-Can I do without?
--------------------
+## Why use this?
 
-Sometimes you will work on your package stand alone, for instance on the unit
-tests. In that case your vendor directory can be determined relatively to a
-file.
+Packages sometimes need paths relative to the application that installed them.
+Deriving those paths from a package's own location is fragile: dependencies can
+be nested differently, and Composer's `vendor-dir` can be customized.
 
-You of course want your package to function when included via composer. Usually
-you can determine the vendor directory by going up a couple of directories. But
-don't forget to take the [vendor-dir]
-(https://getcomposer.org/doc/06-config.md#vendor-dir) config option into account.
+This plugin writes a `Path` class during Composer's autoload dump, using the
+configured vendor directory and the install-time working directory. Consumers
+can then read those paths directly instead of recalculating them at runtime.
 
-This package takes care of that. Even better: it calculates the directory
-during composer install. So it's faster.
+## Installation
 
-How do I use it?
-----------------
-```php
-<?php
-namespace MyVendor\MyApp;
+Install with Composer:
 
-use Hostnet\Component\Path\Path;
-
-class ClassInNeed
-{
-    public function doSomethingWithPaths()
-    {
-        $vendor_dir = Path::VENDOR_DIR
-        $base_dir   = Path::BASE_DIR
-        // ...
-    }
-}
+```sh
+composer require ping-localhost/path-composer-plugin-lib
 ```
 
-Installation
-------------
-Install using composer by using the command line interface
-or adding the package name `hostnet/path-composer-plugin-lib`
-to `composer.json`
+Composer 2.2 and later require plugins to be explicitly allowed. If Composer
+does not prompt to allow this plugin, add it to your project's
+`config.allow-plugins`:
 
 ```json
 {
-    "require": {
-        "hostnet/path-composer-plugin-lib": "^1.0.0"
+    "config": {
+        "allow-plugins": {
+            "ping-localhost/path-composer-plugin-lib": true
+        }
     }
 }
 ```
+
+## Usage
+
+```php
+<?php
+
+namespace MyVendor\MyApp;
+
+use PingLocalhost\Component\Path\Path;
+
+$vendorDir = Path::VENDOR_DIR;
+$projectRoot = Path::BASE_DIR;
+```
+
+`VENDOR_DIR` reflects Composer's configured `vendor-dir`. `BASE_DIR` is the
+working directory from which Composer generated the autoloader.
+
+## PHP support
+
+We support PHP branches in
+[active support](https://www.php.net/supported-versions.php), so the runtimes
+we target continue to receive regular bug and security fixes.
+
+The minimum PHP version is 8.4. CI tests PHP 8.4, 8.5, and 8.6.
+
+## License
+
+MIT
