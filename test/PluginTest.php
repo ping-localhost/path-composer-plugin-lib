@@ -1,5 +1,5 @@
 <?php
-namespace Hostnet\Component\Path;
+namespace PingLocalhost\Component\Path;
 
 use Composer\Composer;
 use Composer\Config;
@@ -8,7 +8,7 @@ use Composer\Script\ScriptEvents;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \Hostnet\Component\Path\Plugin
+ * @covers \PingLocalhost\Component\Path\Plugin
  */
 class PluginTest extends TestCase
 {

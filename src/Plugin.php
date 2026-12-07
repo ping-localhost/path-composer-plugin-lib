@@ -1,5 +1,5 @@
 <?php
-namespace Hostnet\Component\Path;
+namespace PingLocalhost\Component\Path;
 
 use Composer\Composer;
 use Composer\IO\IOInterface;
@@ -47,7 +47,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
         if (0 === strpos(__DIR__, $vendor_dir) || strlen(__DIR__) - 4 === strpos(__DIR__, '/src')) {
             $path = __DIR__ . '/';
         } else {
-            $path = $vendor_dir . '/hostnet/path-composer-plugin-lib/src/';
+            $path = $vendor_dir . '/ping-localhost/path-composer-plugin-lib/src/';
         }
 
         return $path;
@@ -63,7 +63,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
             $path . 'Path.php',
             <<<EOF
 <?php
-namespace Hostnet\Component\Path;
+namespace PingLocalhost\Component\Path;
 
 class Path
 {
