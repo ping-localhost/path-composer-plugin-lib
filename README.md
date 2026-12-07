@@ -7,6 +7,13 @@
 A Composer plugin that exposes the absolute project root and Composer vendor
 directory as PHP constants.
 
+## About this fork
+
+This repository is a maintained fork of
+[Hostnet's original path-composer-plugin-lib](https://github.com/hostnet/path-composer-plugin-lib).
+The original package was published by Hostnet; this fork is maintained under
+the `ping-localhost` namespace to keep the package and its dependencies current.
+
 ## Why use this?
 
 Packages sometimes need paths relative to the application that installed them.
